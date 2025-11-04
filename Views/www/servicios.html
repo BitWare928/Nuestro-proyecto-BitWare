@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - ServiciOS</title>
+    <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/servicios.css">
+    <link rel="stylesheet" href="../css/modsperfil.css">
+    <link rel="stylesheet" href="../css/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container navbar-container">
+            <a href="infoservicios.html">
+                <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+            </a>
+
+            <div class="notification-wrapper">
+                <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+                    alt="Notificaciones"
+                    class="notification-bell"
+                    onclick="toggleNotifications()" />
+
+                <div id="notificationDropdown" class="notification-dropdown hidden">
+                    <p><strong>Notificaciones</strong></p>
+                    <ul>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="navbar-right">
+                <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+                
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+                        alt="Perfil" 
+                        class="user-avatar" 
+                        onclick="toggleUserDropdown()" />
+                    <div id="userDropdown" class="dropdown-menu hidden">
+                        <a href="perfil.html">Perfil</a>
+                        <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+                        <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+                        <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <nav id="menu" class="menu hidden">
+            <a href="index.html">Inicio</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Registro</a>
+        </nav>
+    </header>
+
+    <!-- Modal Modificar Perfil -->
+    <div id="modalModificarPerfil" class="modal">
+        <div class="adminmodal-content">
+            <span class="cerrar" onclick="cerrarModificarPerfil()">&times;</span>
+            <h2>Modificar Perfil</h2>
+            
+            <form id="formModificarPerfil" onsubmit="return modificarPerfil(event)">
+                <label for="modUsuario">Nombre de Usuario:</label>
+                <input type="text" id="modUsuario" required>
+                
+                <label for="modEmail">Email:</label>
+                <input type="email" id="modEmail" required>
+                
+                <label for="modCedula">Cédula:</label>
+                <input type="text" id="modCedula" required>
+                
+                <label for="modClaveActual">Contraseña Actual:</label>
+                <input type="password" id="modClaveActual" required>
+                
+                <label for="modNuevaClave">Nueva Contraseña (opcional):</label>
+                <input type="password" id="modNuevaClave">
+                
+                <div class="acciones" style="margin-top: 1rem;">
+                    <button type="submit" class="aprobar">Guardar Cambios</button>
+                    <button type="button" class="rechazar" onclick="cerrarModificarPerfil()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Eliminar Cuenta -->
+    <div id="modalEliminarCuenta" class="modal">
+        <div class="adminmodal-content">
+            <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+            <h2>Eliminar Cuenta</h2>
+            
+            <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+            
+            <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+                <label for="confirmarClave">Confirma tu contraseña:</label>
+                <input type="password" id="confirmarClave" required>
+                
+                <div class="acciones" style="margin-top: 1rem;">
+                    <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                    <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para editar servicio - POSICIÓN CORREGIDA -->
+    <div id="modalEditarServicio" class="modal-editar-servicio">
+        <div class="modal-editar-content">
+            <span class="cerrar-modal">&times;</span>
+            <h2>Editar Servicio</h2>
+            <form id="formEditarServicio" enctype="multipart/form-data">
+                <input type="hidden" id="editar_servicio_id" name="servicio_id">
+                
+                <div class="form-group">
+                    <label for="editar_titulo">Título:</label>
+                    <input type="text" id="editar_titulo" name="titulo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar_descripcion">Descripción:</label>
+                    <textarea id="editar_descripcion" name="descripcion" rows="4" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar_categoria">Categoría:</label>
+                    <select id="editar_categoria" name="categoria" required>
+                        <option value="jardinero">Jardinería</option>
+                        <option value="electricista">Electricista</option>
+                        <option value="pintor">Pintura</option>
+                        <option value="plomero">Plomería</option>
+                        <option value="carpintero">Carpintería</option>
+                        <option value="limpieza">Limpieza</option>
+                        <option value="mecanico">Mecánico</option>
+                        <option value="tecnico">Técnico</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar_precio">Precio ($):</label>
+                    <input type="number" id="editar_precio" name="precio" step="0.01" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar_zona">Zona:</label>
+                    <select id="editar_zona" name="zona" required>
+                        <option value="La Paz (Centro)">La Paz (Centro)</option>
+                        <option value="La Paz (Villa Fátima)">La Paz (Villa Fátima)</option>
+                        <option value="La Paz (Barrio Norte)">La Paz (Barrio Norte)</option>
+                        <option value="La Paz (Barrio Sur)">La Paz (Barrio Sur)</option>
+                        <option value="Progreso">Progreso</option>
+                        <option value="Las Piedras">Las Piedras</option>
+                        <option value="Canelones">Canelones</option>
+                        <option value="Toledo">Toledo</option>
+                        <option value="Pando">Pando</option>
+                        <option value="Sauce">Sauce</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editar_imagen">Imagen (opcional):</label>
+                    <input type="file" id="editar_imagen" name="imagen" accept="image/*">
+                    <img id="editar_imagen_preview" class="imagen-preview" src="" alt="Vista previa">
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModalEditar()">Cancelar</button>
+                    <button type="submit" class="btn-guardar">Guardar Cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Servicios -->
+    <div class="content-wrapper">
+        <aside class="filters-panel">
+            <h3>Filtros</h3>
+            
+            <!-- Filtro de categorías actualizado -->
+            <div class="filter-group">
+                <h4>Categorías</h4>
+                <label><input type="checkbox" value="jardinero" onchange="toggleCategoriaDinamica(this)"> Jardinería</label>
+                <label><input type="checkbox" value="electricista" onchange="toggleCategoriaDinamica(this)"> Electricista</label>
+                <label><input type="checkbox" value="pintor" onchange="toggleCategoriaDinamica(this)"> Pintura</label>
+                <label><input type="checkbox" value="plomero" onchange="toggleCategoriaDinamica(this)"> Plomería</label>
+                <label><input type="checkbox" value="carpintero" onchange="toggleCategoriaDinamica(this)"> Carpintería</label>
+                <label><input type="checkbox" value="limpieza" onchange="toggleCategoriaDinamica(this)"> Limpieza</label>
+                <label><input type="checkbox" value="mecanico" onchange="toggleCategoriaDinamica(this)"> Mecánico</label>
+                <label><input type="checkbox" value="tecnico" onchange="toggleCategoriaDinamica(this)"> Técnico</label>
+            </div>
+
+            <!-- Filtro de zona actualizado -->
+            <h4>Zona</h4>
+            <select id="filtroZona" onchange="filtrarPorZonaDinamica()">
+                <option value="Todos">Todas las zonas</option>
+                <option value="La Paz (Centro)">La Paz (Centro)</option>
+                <option value="La Paz (Villa Fátima)">La Paz (Villa Fátima)</option>
+                <option value="La Paz (Barrio Norte)">La Paz (Barrio Norte)</option>
+                <option value="La Paz (Barrio Sur)">La Paz (Barrio Sur)</option>
+                <option value="Progreso">Progreso</option>
+                <option value="Las Piedras">Las Piedras</option>
+                <option value="Canelones">Canelones</option>
+                <option value="Toledo">Toledo</option>
+                <option value="Pando">Pando</option>
+                <option value="Sauce">Sauce</option>
+                <option value="Otra">Otra zona</option>
+            </select>
+
+            <!-- Campo para zona personalizada -->
+            <div id="zonaPersonalizadaContainer" style="display: none; margin-top: 10px;">
+                <label for="zonaPersonalizada">Especifica la zona:</label>
+                <input type="text" id="zonaPersonalizada" placeholder="Escribe la zona" 
+                    style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+
+            <!-- Filtro de calificación con más opciones -->
+            <h4>Calificación</h4>
+            <div class="rating-filter">
+                <label><input type="radio" name="rating" value="todos" checked> Todas las calificaciones</label><br>
+                <label><input type="radio" name="rating" value="5"> ⭐⭐⭐⭐⭐ 5 estrellas</label><br>
+                <label><input type="radio" name="rating" value="4+"> ⭐⭐⭐⭐ 4+ estrellas</label><br>
+                <label><input type="radio" name="rating" value="3+"> ⭐⭐⭐ 3+ estrellas</label><br>
+                <label><input type="radio" name="rating" value="2+"> ⭐⭐ 2+ estrellas</label><br>
+                <label><input type="radio" name="rating" value="1+"> ⭐ 1+ estrella</label>
+            </div>
+            
+            <!-- Botón para limpiar filtros -->
+            <button type="button" onclick="limpiarFiltros()" 
+                    style="margin-top: 15px; padding: 8px 15px; background: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;">
+                Limpiar Filtros
+            </button>
+        </aside>
+
+        <section class="results-panel">
+            <h2 id="titulo-categoria"></h2>
+            <div class="providers-grid" id="providers-list"></div>
+        </section>
+    </div>
+
+    <!-- Modal Ver Servicio -->
+<div id="modalVerServicio" class="modal">
+    <div class="modal-content servicio-modal">
+        <span class="cerrar" onclick="cerrarModalServicio()">&times;</span>
+        
+        <div class="servicio-modal-header">
+            <div class="servicio-imagen-container">
+                <img id="modalServicioImagen" src="" alt="Imagen del servicio" class="servicio-imagen">
+                <div class="servicio-estado-badge" id="modalServicioEstado"></div>
+            </div>
+            
+            <div class="servicio-info-header">
+                <h2 id="modalServicioTitulo"></h2>
+                <div class="servicio-precio" id="modalServicioPrecio"></div>
+                <div class="servicio-calificacion-global" id="modalServicioCalificacion"></div>
+            </div>
+        </div>
+
+        <div class="servicio-modal-body">
+            <div class="servicio-descripcion">
+                <h3>Descripción</h3>
+                <p id="modalServicioDescripcion"></p>
+            </div>
+            
+            <div class="servicio-detalles">
+                <h3>Detalles del servicio</h3>
+                <div class="detalle-item">
+                    <strong>Categoría:</strong>
+                    <span id="modalServicioCategoria" class="categoria-badge"></span>
+                </div>
+                <div class="detalle-item">
+                    <strong>Zona de servicio:</strong>
+                    <span id="modalServicioZona"></span>
+                </div>
+                <div class="detalle-item">
+                    <strong>Proveedor:</strong>
+                    <span id="modalServicioProveedor"></span>
+                </div>
+                <!-- Se eliminó el email del proveedor -->
+            </div>
+
+            <!-- Sección de adquisición del servicio -->
+            <div class="servicio-adquisicion-seccion" id="seccionAdquisicion">
+                <h3>Adquirir Servicio</h3>
+                <div id="estadoAdquisicion">
+                    <!-- Aquí se mostrará el botón de adquirir o el estado de adquirido -->
+                </div>
+            </div>
+
+            <!-- Sistema de calificaciones (solo visible si el servicio fue adquirido) -->
+            <div class="servicio-calificacion-seccion" id="seccionCalificacion" style="display: none;">
+                <h3>Calificar este servicio</h3>
+                <div id="calificadorModal" class="calificador-container"></div>
+            </div>
+        </div>
+
+        <div class="servicio-modal-footer">
+            <!-- Botón de chat (solo visible si el servicio fue adquirido) -->
+            <button class="btn-chat" id="btnChat" style="display: none;" onclick="abrirChat()">
+                💬 Chat con el Proveedor
+            </button>
+            
+            <!-- Botón de adquirir servicio -->
+            <button class="btn-adquirir" id="btnAdquirir" onclick="adquirirServicio()">
+                ✅ Adquirir Servicio
+            </button>
+            
+            <button class="btn-favorito" onclick="agregarFavoritos()">
+                ⭐ Agregar a Favoritos
+            </button>
+            
+            <button class="btn-cerrar" onclick="cerrarModalServicio()">
+                Cerrar
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-logo">
+                <a href="bitware.html" target="_blank">
+                    <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+                </a>
+            </div>
+            <div class="copyright">
+                <p>© 2025 ServiciOS - BitWare</p>
+            </div>
+            <div>
+                <a href="contactoservi.html">Contacto</a>
+                <a href="terminosservi.html">Términos</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../Controllers/Script.js"></script>
+    <script src="../../Controllers/modsperfil.js"></script>
+    <script src="../../Controllers/calificaciones.js"></script>
+    <script src="../../Controllers/servicios-dinamicos.js"></script>
+</body>
+</html>

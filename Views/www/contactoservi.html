@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto - ServiciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+<!-- Modal Modificar Perfil -->
+<div id="modalModificarPerfil" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarModificarPerfil()">&times;</span>
+        <h2>Modificar Perfil</h2>
+        
+        <form id="formModificarPerfil" onsubmit="return modificarPerfil(event)">
+            <label for="modUsuario">Nombre de Usuario:</label>
+            <input type="text" id="modUsuario" required>
+            
+            <label for="modEmail">Email:</label>
+            <input type="email" id="modEmail" required>
+            
+            <label for="modCedula">Cédula:</label>
+            <input type="text" id="modCedula" required>
+            
+            <label for="modClaveActual">Contraseña Actual:</label>
+            <input type="password" id="modClaveActual" required>
+            
+            <label for="modNuevaClave">Nueva Contraseña (opcional):</label>
+            <input type="password" id="modNuevaClave">
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="aprobar">Guardar Cambios</button>
+                <button type="button" class="rechazar" onclick="cerrarModificarPerfil()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Eliminar Cuenta -->
+<div id="modalEliminarCuenta" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+        <h2>Eliminar Cuenta</h2>
+        
+        <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+        
+        <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+            <label for="confirmarClave">Confirma tu contraseña:</label>
+            <input type="password" id="confirmarClave" required>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Hero -->
+  <section class="hero">
+    <h2>Contáctanos</h2>
+    <p>¿Tenés alguna duda o sugerencia? En ServiciOS estamos para ayudarte.</p>
+  </section>
+
+  <!-- Formulario de contacto -->
+  <section class="contact-form-section">
+    <div class="container">
+      <form class="contact-form">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre y apellido" required />
+
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tunombre@correo.com" required />
+
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" name="asunto" placeholder="Motivo del mensaje" required />
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Escribí tu consulta aquí..." required></textarea>
+
+        <button type="submit" class="cta-button">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Información adicional -->
+  <section class="terms" style="text-align: center;">
+    <h2>¿Dónde estamos?</h2>
+    <p>📍 ServiciOS opera en La Paz y zonas aledañas de Canelones, Uruguay.</p>
+    <p>📧 Email: <a href="mailto:soporte@servicios.com">soporte@servicios.com</a></p>
+    <p>📞 Teléfono: (+598) 2345 6789</p>
+    <p>Horarios de atención: Lunes a Viernes de 9:00 a 18:00</p>
+  </section>
+
+  <script>
+document.querySelector('.contact-form').addEventListener('submit', function(e) {
+  e.preventDefault(); // Evita que se recargue la página
+  alert('✅ ¡Tu mensaje ha sido enviado correctamente!');
+  this.reset(); // Limpia los campos del formulario
+});
+</script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

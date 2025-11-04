@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Perfil - ServiciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="infoservicios.html">
+        <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+      </a>
+
+      <div class="notification-wrapper">
+        <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+             alt="Notificaciones"
+             class="notification-bell"
+             onclick="toggleNotifications()">
+        <div id="notificationDropdown" class="notification-dropdown hidden">
+          <p><strong>Notificaciones</strong></p>
+          <ul id="notificationsList"></ul>
+        </div>
+      </div>
+
+      <div class="navbar-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+        
+        <div class="user-menu" id="userMenu">
+          <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+               alt="Perfil" 
+               class="user-avatar" 
+               onclick="toggleUserDropdown()">
+          <div id="userDropdown" class="dropdown-menu hidden">
+            <a href="perfil.html">Perfil</a>
+            <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+            <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+            <a href="#" id="logoutBtn" onclick="logout()">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav id="menu" class="menu hidden">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Registro</a>
+    </nav>
+  </header>
+
+  <!-- Contenido dinámico del perfil -->
+  <main class="perfil-container" id="perfilContainer">
+    <!-- El contenido se cargará dinámicamente según el rol -->
+  </main>
+
+  <!-- Modales -->
+  <div id="modalModificarPerfil" class="modal">
+    <!-- Contenido del modal de modificar perfil -->
+  </div>
+
+    <div id="modalEliminarCuenta" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+        <h2>Eliminar Cuenta</h2>
+        
+        <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+        
+        <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+            <label for="confirmarClave">Confirma tu contraseña:</label>
+            <input type="password" id="confirmarClave" required>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Nuevo Servicio -->
+<div id="modalNuevoServicio" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarNuevoServicio()">&times;</span>
+        <h2>Crear Nuevo Servicio</h2>
+        
+        <form id="formNuevoServicio" onsubmit="return crearServicio(event)" enctype="multipart/form-data">
+            <label for="servicioTitulo">Título del Servicio:</label>
+            <input type="text" id="servicioTitulo" required maxlength="255">
+            
+            <label for="servicioDescripcion">Descripción:</label>
+            <textarea id="servicioDescripcion" required rows="4"></textarea>
+            
+            <label for="servicioCategoria">Categoría:</label>
+            <select id="servicioCategoria" required>
+                <option value="">Seleccionar categoría</option>
+                <option value="jardinero">Jardinería</option>
+                <option value="electricista">Electricista</option>
+                <option value="pintor">Pintura</option>
+                <option value="plomero">Plomería</option>
+                <option value="carpintero">Carpintería</option>
+                <option value="limpieza">Limpieza</option>
+                <option value="mecanico">Mecánico</option>
+                <option value="tecnico">Técnico</option>
+            </select>
+            
+            <!-- Precio -->
+            <label for="servicioPrecio">Precio:</label>
+            <input type="number" id="servicioPrecio" min="0" step="0.01" placeholder="Ej: 1500.00" required>
+            
+            <!-- Zona -->
+            <label for="servicioZona">Zona de Servicio:</label>
+            <select id="servicioZona" required onchange="toggleZonaOtro()">
+                <option value="">Seleccionar zona</option>
+                <option value="La Paz (Centro)">La Paz (Centro)</option>
+                <option value="La Paz (Villa Fátima)">La Paz (Villa Fátima)</option>
+                <option value="La Paz (Barrio Norte)">La Paz (Barrio Norte)</option>
+                <option value="La Paz (Barrio Sur)">La Paz (Barrio Sur)</option>
+                <option value="Progreso">Progreso</option>
+                <option value="Las Piedras">Las Piedras</option>
+                <option value="Canelones">Canelones</option>
+                <option value="Toledo">Toledo</option>
+                <option value="Pando">Pando</option>
+                <option value="Sauce">Sauce</option>
+                <option value="Otro">Otro</option>
+            </select>
+            
+            <!-- Campo para zona personalizada -->
+            <div id="zonaOtroContainer" style="display: none; margin-top: 10px;">
+                <label for="servicioZonaOtro">Especifica la zona:</label>
+                <input type="text" id="servicioZonaOtro" placeholder="Escribe la zona de servicio" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            
+            <label for="servicioImagen">Imagen del Servicio (opcional):</label>
+            <input type="file" id="servicioImagen" accept="image/*" onchange="previewImage(event)">
+            
+            <div id="previewContainer" style="margin: 10px 0;">
+                <img id="previewImagen" src="#" alt="Vista previa" style="max-width: 200px; display: none;">
+            </div>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="aprobar">Publicar Servicio</button>
+                <button type="button" class="rechazar" onclick="cerrarNuevoServicio()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+  <script src="../../Controllers/Perfildinamico.js"></script>
+  <script src="../../Controllers/nuevoservicio.js"></script>
+  <script src="../../Controllers/calificaciones.js"></script>
+</body>
+</html>

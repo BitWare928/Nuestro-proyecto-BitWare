@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - ServiciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+  <!-- Registro -->
+  <div class="auth-container">
+    <form id="registroForm" class="auth-form">
+      <div class="servicios-img">
+        <img src="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" alt="ServiciOS-Logo" width="50">
+      </div>
+      <h2>Registro de Usuario</h2>
+
+      <label for="usuario">Usuario</label>
+      <input type="text" name="usuario" id="usuario" required>
+
+      <label for="cedula">Cédula</label>
+      <input type="text" name="cedula" id="cedula" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" name="email" id="email" required>
+
+      <label for="clave">Contraseña</label>
+      <input type="password" name="clave" id="clave" required>
+
+      <label for="proveedor">¿Quieres proveer servicios?</label>
+      <select name="proveedor" id="proveedor" required>
+        <option value="">--Selecciona una opción--</option>
+        <option value="si">Sí</option>
+        <option value="no">No</option>
+      </select>
+
+      <label for="localidad">Localidad</label>
+      <select name="localidad" id="localidad" required>
+        <option value="">-- Selecciona tu localidad --</option>
+        <option value="La Paz (Centro)">La Paz (Centro)</option>
+        <option value="La Paz (Villa Fátima)">La Paz (Villa Fátima)</option>
+        <option value="La Paz (Barrio Norte)">La Paz (Barrio Norte)</option>
+        <option value="La Paz (Barrio Sur)">La Paz (Barrio Sur)</option>
+        <option value="Progreso">Progreso</option>
+        <option value="Las Piedras">Las Piedras</option>
+        <option value="Canelones">Canelones</option>
+        <option value="Toledo">Toledo</option>
+        <option value="Pando">Pando</option>
+        <option value="Sauce">Sauce</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <div id="localidadOtroContainer" style="display: none; margin-top: 10px;">
+        <label for="localidad_otro">Especifica tu localidad</label>
+        <input type="text" name="localidad_otro" id="localidad_otro" placeholder="Escribe tu localidad" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+
+      <button type="submit">Registrarse</button>
+
+      <p>¿Ya tienes una cuenta? <a href="Login.html">Inicia sesión</a></p>
+
+      <p class="Volver-button"><a href="index.html">Volver al inicio</a></p>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/Auth.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+
+  <script>
+    // Agregar campo de texto cuando seleccione "Otro"
+    document.getElementById('localidad').addEventListener('change', function() {
+      const localidadValue = this.value;
+      let otroContainer = document.getElementById('localidadOtroContainer');
+      
+      if (localidadValue === 'Otro' && !otroContainer) {
+        const localidadLabel = this.parentElement;
+        otroContainer = document.createElement('div');
+        otroContainer.id = 'localidadOtroContainer';
+        otroContainer.style.marginTop = '10px';
+        
+        const nuevoInput = document.createElement('input');
+        nuevoInput.type = 'text';
+        nuevoInput.name = 'localidad_otro';
+        nuevoInput.id = 'localidad_otro';
+        nuevoInput.placeholder = 'Escribe tu localidad';
+        nuevoInput.style.width = '100%';
+        nuevoInput.style.padding = '10px';
+        nuevoInput.style.border = '1px solid #ccc';
+        nuevoInput.style.borderRadius = '4px';
+        
+        otroContainer.appendChild(nuevoInput);
+        localidadLabel.parentNode.insertBefore(otroContainer, localidadLabel.nextSibling);
+      }
+      
+      if (otroContainer) {
+        otroContainer.style.display = localidadValue === 'Otro' ? 'block' : 'none';
+        if (localidadValue !== 'Otro') {
+          document.getElementById('localidad_otro').value = '';
+        }
+      }
+    });
+  </script>
+</body>
+</html>

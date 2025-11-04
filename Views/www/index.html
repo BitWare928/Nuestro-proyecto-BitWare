@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ServiciOS - BitWare</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+    <button id="translateBtn" class="translate-btn" onclick="toggleLanguage()">
+    Traducir al inglés
+  </button>
+  </nav>
+</header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container text-center">
+      <h2>Conectamos servicios locales con tu necesidad</h2>
+      <p>En La Paz y zonas aledañas. Encuentra profesionales de confianza en un solo lugar.</p>
+      <a href="register.html" class="cta-button">Registrate</a>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section class="categories">
+    <div class="container">
+      <h3 class="section-title">Categorías Populares</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="https://img.icons8.com/ios/100/000000/plumber.png" alt="Plomería"/>
+          <h4>Plomería</h4>
+        </div>
+        <div class="card">
+          <img src="https://image.spreadshirtmedia.net/image-server/v1/products/T1459A839PA4459PT28D195757763W6941H10000/views/1,width=378,height=378,appearanceId=839,backgroundColor=F2F2F2/icono-de-electricista.jpg" alt="Electricidad"/>
+          <h4>Electricidad</h4>
+        </div>
+        <div class="card">
+          <img src="https://img.icons8.com/ios/100/000000/cleaning-a-surface.png" alt="Limpieza"/>
+          <h4>Limpieza</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas Frecuentes -->
+  <section class="categories">
+    <div class="container">
+      <h3 class="section-title">Preguntas Frecuentes</h3>
+      <div class="card">
+        <h4>¿Cómo funciona la plataforma?</h4>
+        <p>ServiciOS conecta clientes con proveedores locales de diversos rubros.</p>
+      </div>
+      <div class="card">
+        <h4>¿Es gratis registrarse?</h4>
+        <p>El registro para clientes es completamente gratuito.</p>
+      </div>
+      <div class="card">
+        <h4>¿Puedo contactar al proveedor directamente?</h4>
+        <p>Sí, puedes contactar a través de la plataforma de forma segura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proveedores Destacados -->
+  <section class="categories">
+    <div class="container">
+      <h3 class="section-title">Proveedores Destacados</h3>
+      <div class="grid">
+        <div class="card">
+          <img src="../Imagenes/Image1.png" alt="Proveedor 1"/>
+          <h4>Juan Pérez - Plomero</h4>
+          <p>Experto en reparaciones urgentes.</p>
+        </div>
+        <div class="card">
+          <img src="../Imagenes/Image2.png" alt="Proveedor 2"/>
+          <h4>Ana Torres - Electricista</h4>
+          <p>Instalaciones y mantenimiento eléctrico.</p>
+        </div>
+        <div class="card">
+          <img src="../Imagenes/Image3.png" alt="Proveedor 3"/>
+          <h4>Pedro Gómez - Limpieza</h4>
+          <p>Servicios de limpieza profesional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section class="categories">
+    <div class="container">
+      <h3 class="section-title">Testimonios</h3>
+      <div class="card">
+        <p>"Encontré un electricista en minutos, ¡muy recomendado!" - María L.</p>
+      </div>
+      <div class="card">
+        <p>"La plataforma es rápida y confiable." - Carlos R.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section class="categories">
+    <div class="container">
+      <h3 class="section-title">Blog</h3>
+      <div class="grid">
+        <div class="card">
+          <h4>Guía de proveedores de restaurantes</h4>
+        <p>Vendedores locales vs grandes — qué conviene a tu negocio.</p>
+        <a href="blog1.html" class="cta-button">Leer artículo</a>
+      </div>
+      <div class="card">
+        <h4>Importancia de profesionales locales</h4>
+        <p>Confianza, rapidez y personalización en servicios a domicilio.</p>
+        <a href="blog2.html" class="cta-button">Leer artículo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/Translade.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

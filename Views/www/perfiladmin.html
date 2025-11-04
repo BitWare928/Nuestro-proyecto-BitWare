@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil Administrador</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+<!-- Modal Modificar Perfil -->
+<div id="modalModificarPerfil" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarModificarPerfil()">&times;</span>
+        <h2>Modificar Perfil</h2>
+        
+        <form id="formModificarPerfil" onsubmit="return modificarPerfil(event)">
+            <label for="modUsuario">Nombre de Usuario:</label>
+            <input type="text" id="modUsuario" required>
+            
+            <label for="modEmail">Email:</label>
+            <input type="email" id="modEmail" required>
+            
+            <label for="modCedula">Cédula:</label>
+            <input type="text" id="modCedula" required>
+            
+            <label for="modClaveActual">Contraseña Actual:</label>
+            <input type="password" id="modClaveActual" required>
+            
+            <label for="modNuevaClave">Nueva Contraseña (opcional):</label>
+            <input type="password" id="modNuevaClave">
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="aprobar">Guardar Cambios</button>
+                <button type="button" class="rechazar" onclick="cerrarModificarPerfil()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Eliminar Cuenta -->
+<div id="modalEliminarCuenta" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+        <h2>Eliminar Cuenta</h2>
+        
+        <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+        
+        <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+            <label for="confirmarClave">Confirma tu contraseña:</label>
+            <input type="password" id="confirmarClave" required>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+  <!-- Perfil -->
+  <main class="perfil-container">
+    <!-- Columna izquierda -->
+    <aside class="perfil-left">
+      <div class="perfil-avatar">
+        <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Avatar">
+      </div>
+      <div class="perfil-info">
+        <h2>Admin</h2>
+        <h2>La Paz, Canelones</h2>
+        <div class="perfil-rating">★★★★☆</div>
+        <div class="perfil-stats">
+          <p><strong>0</strong> Clientes</p>
+          <p><strong>7</strong> Estrellas</p>
+          <p><strong>0</strong> Comentarios</p>
+        </div>
+        <button class="mensaje-btn">✉ Mensaje</button>
+      </div>
+    </aside>
+
+    <!-- Columna derecha -->
+    <section class="perfil-right">
+      <div class="rol">
+        <a>Eres Administrador</a>
+      </div>
+      <!-- Hero / Encabezado -->
+  <section class="hero">
+    <h2>Panel de Administración</h2>
+    <p>Resumen de métricas.</p>
+  </section>
+
+  <!-- Dashboard principal -->
+  <main class="container categories">
+    <!-- Sección de métricas rápidas -->
+    <h2 class="section-title">Métricas del Sistema</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Usuarios Activos</h3>
+        <p><strong>1,245</strong> registrados</p>
+      </div>
+      <div class="card">
+        <h3>Proveedores</h3>
+        <p><strong>326</strong> verificados</p>
+      </div>
+      <div class="card">
+        <h3>Reportes Pendientes</h3>
+        <p><strong>18</strong> sin revisar</p>
+      </div>
+      <div class="card">
+        <h3>Ingresos Mensuales</h3>
+        <p><strong>$12,500</strong></p>
+      </div>
+    </div>
+    </div>
+  </main>
+    </section>
+  </main>
+  
+  <!-- NUEVA TARJETA MODERACIÓN -->
+<div class="card-moderacion">
+  <h3>Panel de Moderación</h3>
+  <p>Administra usuarios, servicios y reportes.</p>
+  <button class="btn-moderacion" onclick="abrirModal()">Abrir Panel</button>
+</div>
+
+<!-- MODAL DE MODERACIÓN -->
+<div id="modalModeracion" class="modal">
+  <div class="adminmodal-content">
+    <h2>Panel de Moderación</h2>
+    <p>Seleccione la acción administrativa que desea realizar:</p>
+    <button class="btn-accion azul">Gestionar Usuarios</button>
+    <button class="btn-accion celeste">Revisar Servicios</button>
+    <button class="btn-accion rojo">Ver Reportes / Denuncias</button>
+    <button class="btn-accion negro">Revisar Comentarios / Valoraciones</button>
+    <button class="btn-accion amarillo">Auditoría del Sistema</button>
+    <button class="btn-cerrar" onclick="cerrarModal()">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL DE CHAT -->
+<div id="chatModal" class="chat-modal hidden">
+  <div class="chat-header">
+    <span id="chatUsuario">Chat</span>
+    <button class="chat-close" id="chatClose">×</button>
+  </div>
+  <div id="chatMensajes" class="chat-messages"></div>
+  <div class="chat-input-container">
+    <input type="text" id="chatInput" placeholder="Escribe un mensaje..." />
+    <button id="chatSend" class="chat-send">➤</button>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

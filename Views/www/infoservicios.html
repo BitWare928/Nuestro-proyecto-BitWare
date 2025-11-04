@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo sobre serviciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+  <!-- Modal Modificar Perfil -->
+<div id="modalModificarPerfil" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarModificarPerfil()">&times;</span>
+        <h2>Modificar Perfil</h2>
+        
+        <form id="formModificarPerfil" onsubmit="return modificarPerfil(event)">
+            <label for="modUsuario">Nombre de Usuario:</label>
+            <input type="text" id="modUsuario" required>
+            
+            <label for="modEmail">Email:</label>
+            <input type="email" id="modEmail" required>
+            
+            <label for="modCedula">Cédula:</label>
+            <input type="text" id="modCedula" required>
+            
+            <label for="modClaveActual">Contraseña Actual:</label>
+            <input type="password" id="modClaveActual" required>
+            
+            <label for="modNuevaClave">Nueva Contraseña (opcional):</label>
+            <input type="password" id="modNuevaClave">
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="aprobar">Guardar Cambios</button>
+                <button type="button" class="rechazar" onclick="cerrarModificarPerfil()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Eliminar Cuenta -->
+<div id="modalEliminarCuenta" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+        <h2>Eliminar Cuenta</h2>
+        
+        <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+        
+        <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+            <label for="confirmarClave">Confirma tu contraseña:</label>
+            <input type="password" id="confirmarClave" required>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+  <!-- Menú de navegación interna -->
+  <nave class="info-nave">
+    <a href="#general">General</a>
+    <a href="#seguridad">Seguridad</a>
+    <a href="#gestion">Servicios</a>
+    <a href="#comunicacion">Comunicación</a>
+    <a href="#publico">Sitio Público</a>
+  </nave>
+
+  <!-- Contenido -->
+  <div class="container-info">
+    <!-- General -->
+    <section id="general">
+      <ul>
+      <h2>Descripción General</h2>
+      <p>
+        ServiciOS es una plataforma web creada por <strong>BitWare</strong> para conectar 
+        proveedores de servicios locales con clientes en La Paz y alrededores. 
+        Los usuarios pueden buscar, contactar y valorar a los proveedores, mientras que 
+        los profesionales y trabajadores independientes tienen la oportunidad de ofrecer 
+        sus servicios y ampliar su clientela.
+      </p>
+      <p>
+        El objetivo principal es <strong>fomentar la economía local</strong> ofreciendo un sistema seguro, 
+        confiable y fácil de usar, que promueva el crecimiento de los pequeños emprendedores.
+      </p>
+      </ul>
+    </section>
+
+    <!-- Seguridad -->
+    <section id="seguridad">
+      <ul>
+      <h2>Seguridad</h2>
+        <p>
+        La seguridad es una prioridad dentro de ServiciOS. Cada usuario puede crear una cuenta 
+        protegida con validación de datos y recuperación de contraseña mediante correo electrónico.  
+        Además, existen <strong>roles específicos</strong> como Administrador, Proveedor y Cliente, que 
+        permiten organizar las funciones y accesos dentro de la plataforma.
+      </p>
+      </ul>
+    </section>
+
+    <!-- Gestión -->
+    <section id="gestion">
+      <ul>
+      <h2>Perfiles y gestión de serviciOS</h2>
+      <p>
+        Los proveedores pueden diseñar un perfil completo con foto, descripción, experiencia, 
+        disponibilidad horaria y cobertura geográfica. También pueden mostrar un portafolio de 
+        trabajos realizados, lo que facilita a los clientes conocer mejor sus habilidades antes 
+        de contratarlos.
+      </p>
+      </ul>
+    </section>
+
+    <!-- Comunicación -->
+    <section id="comunicacion">
+      <ul>
+      <h2>Búsqueda rápida y transparencia</h2>
+      <p>
+        ServiciOS ofrece un <strong>buscador avanzado</strong> con filtros como ubicación, tipo de servicio 
+        y valoraciones. Los clientes pueden dejar comentarios y puntuaciones, lo que garantiza 
+        la transparencia y genera confianza en la comunidad.
+      </p>
+      </ul>
+    </section>
+
+    <!-- Público -->
+    <section id="publico">
+      <ul>
+      <h2>Un espacio abierto para todos</h2>
+      <p>
+        Incluso quienes no están registrados pueden explorar el catálogo de servicios, 
+        leer testimonios de clientes, conocer a proveedores destacados y acceder a un blog 
+        con consejos de emprendimiento y noticias relacionadas con la economía local.
+      </p>
+      </ul>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

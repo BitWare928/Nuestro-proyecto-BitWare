@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminos de uso</title>
+    <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+<!-- Modal Modificar Perfil -->
+<div id="modalModificarPerfil" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarModificarPerfil()">&times;</span>
+        <h2>Modificar Perfil</h2>
+        
+        <form id="formModificarPerfil" onsubmit="return modificarPerfil(event)">
+            <label for="modUsuario">Nombre de Usuario:</label>
+            <input type="text" id="modUsuario" required>
+            
+            <label for="modEmail">Email:</label>
+            <input type="email" id="modEmail" required>
+            
+            <label for="modCedula">Cédula:</label>
+            <input type="text" id="modCedula" required>
+            
+            <label for="modClaveActual">Contraseña Actual:</label>
+            <input type="password" id="modClaveActual" required>
+            
+            <label for="modNuevaClave">Nueva Contraseña (opcional):</label>
+            <input type="password" id="modNuevaClave">
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="aprobar">Guardar Cambios</button>
+                <button type="button" class="rechazar" onclick="cerrarModificarPerfil()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Modal Eliminar Cuenta -->
+<div id="modalEliminarCuenta" class="modal">
+    <div class="adminmodal-content">
+        <span class="cerrar" onclick="cerrarEliminarCuenta()">&times;</span>
+        <h2>Eliminar Cuenta</h2>
+        
+        <p>¿Estás seguro de que quieres eliminar tu cuenta? Esta acción no se puede deshacer.</p>
+        
+        <form id="formEliminarCuenta" onsubmit="return eliminarCuenta(event)">
+            <label for="confirmarClave">Confirma tu contraseña:</label>
+            <input type="password" id="confirmarClave" required>
+            
+            <div class="acciones" style="margin-top: 1rem;">
+                <button type="submit" class="rechazar">Eliminar Cuenta</button>
+                <button type="button" class="aprobar" onclick="cerrarEliminarCuenta()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+  <!-- Terminos -->
+      <section class="terms">
+  <div class="container">
+    <h2>Términos y Condiciones</h2>
+    <p>
+      Al utilizar la plataforma <strong>ServiciOS</strong>, aceptás nuestros términos de uso. Este sitio conecta a proveedores de servicios locales con personas que los necesitan, actuando únicamente como intermediario.
+    </p>
+    <ul>
+      <li><strong>Responsabilidad:</strong> Los servicios ofrecidos son responsabilidad de cada proveedor. ServiciOS no garantiza la calidad ni resultados de dichos servicios.</li>
+      <li><strong>Privacidad:</strong> Tus datos Nunca se compartirán sin tu consentimiento.</li>
+      <li><strong>Pagos:</strong> Los pagos acordados son entre el cliente y el proveedor. ServiciOS no gestiona pagos solo cobra comisiones.</li>
+      <li><strong>Conducta:</strong> No se permite el uso indebido del sistema ni publicaciones ofensivas. Cuentas que incumplan serán suspendidas.</li>
+      <li><strong>Modificaciones:</strong> Nos reservamos el derecho de actualizar estos términos en cualquier momento sin previo aviso.</li>
+    </ul>
+    <p>
+      Si tenés dudas, contactanos a través de nuestro correo de soporte.
+    </p>
+  </div>
+</section>
+
+    <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

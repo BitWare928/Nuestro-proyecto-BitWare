@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión - ServiciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+  <div class="container navbar-container">
+    <a href="infoservicios.html">
+      <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+    </a>
+
+    <div class="notification-wrapper">
+  <img src="https://cdn-icons-png.flaticon.com/512/3602/3602145.png"
+     alt="Notificaciones"
+     class="notification-bell"
+     onclick="toggleNotifications()" />
+
+  <div id="notificationDropdown" class="notification-dropdown hidden">
+    <p><strong>Notificaciones</strong></p>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+    <div class="navbar-right">
+      <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+      
+      <div class="user-menu" id="userMenu" style="display: none;">
+  <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+       alt="Perfil" 
+       class="user-avatar" 
+       onclick="toggleUserDropdown()" />
+  <div id="userDropdown" class="dropdown-menu hidden">
+    <a href="perfil.html">Perfil</a>
+    <a href="#" onclick="abrirModificarPerfil()">Modificar Perfil</a>
+    <a href="#" onclick="abrirEliminarCuenta()" style="color: #dc3545;">Eliminar Cuenta</a>
+    <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="menu" class="menu hidden">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Registro</a>
+  </nav>
+</header>
+
+  <!-- Inicio de sesion -->
+  <div class="auth-container">
+    <form onsubmit="iniciarSesion(event)" class="auth-form">
+      <div class="servicios-img">
+        <img src="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" alt="ServiciOS-Logo" width="50">
+      </div>
+      <h2>Iniciar Sesión</h2>
+
+      <label for="email">Correo electrónico:</label>
+      <input type="email" id="email" required>
+
+      <label for="clave">Contraseña</label>
+      <input type="password" id="clave" required>
+      <a href="olvcont.html">¿Has olvidado tu contraseña?</a>
+
+      <button type="submit">Entrar</button>
+
+      <!-- <p class="error" id="mensaje-error"></p> -->
+
+      <p>¿No tienes una cuenta? <a href="register.html">Regístrate aquí</a></p>
+
+      <p class="Volver-button"><a href="index.html">Volver al inicio</a></p>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+      <a href="bitware.html" target="_blank">
+      <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+      </a>
+      </div>
+      <div class="copyright">
+      <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+// ✅ CÓDIGO COMPLETO - Pegar en login.html antes de </body>
+async function iniciarSesion() {
+    console.log('🎯 FUNCIÓN EJECUTADA!');
+
+    const email = document.getElementById("email").value;
+    const clave = document.getElementById("clave").value;
+
+    console.log('Datos:', {email, clave});
+
+    try {
+        const response = await fetch('login.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({email, clave})
+        });
+
+        console.log('Status:', response.status);
+        const result = await response.json();
+        console.log('Resultado:', result);
+
+        if (result.success) {
+            alert('✅ Login exitoso! Redirigiendo...');
+            localStorage.setItem("logueado", "true");
+            localStorage.setItem("rolUsuario", result.data.rol);
+            localStorage.setItem("emailUsuario", result.data.email);
+            window.location.href = "main.html";
+        } else {
+            alert('❌ Error: ' + result.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('❌ Error de conexión');
+    }
+
+    return false;
+}
+
+console.log('✅ Script listo - función iniciarSesion cargada');
+</script>
+
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/login.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>

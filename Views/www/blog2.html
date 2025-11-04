@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segundo blog - ServiciOS</title>
+  <link rel="icon" href="../Imagenes/ServiciOS-HEAD-32x32_WHITE.jpg" type="image/x-icon">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/modsperfil.css">
+  <link rel="stylesheet" href="../css/Style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="infoservicios.html">
+        <img src="../Imagenes/ServiciOS-387x186.png" alt="ServiciOS-Logo" width="150">
+      </a>
+
+      <div class="navbar-right">
+        <img src="https://cdn-icons-png.flaticon.com/512/1828/1828859.png" alt="Menú" class="menu-toggle" onclick="toggleMenu()">
+        
+        <div class="user-menu" id="userMenu" style="display: none;">
+          <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+            alt="Perfil" 
+            class="user-avatar" 
+            onclick="toggleUserDropdown()" />
+          <div id="userDropdown" class="dropdown-menu hidden">
+            <a href="perfil.html">Perfil</a>
+            <a href="#" id="logoutBtn" onclick="logout()" style="display: none;">Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav id="menu" class="menu hidden">
+      <a href="index.html">Inicio</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Registro</a>
+    </nav>
+  </header>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="container py-5">
+
+  <header class="text-center mb-5">
+    <h1 class="display-5 fw-bold">La Importancia de Contratar Profesionales Locales</h1>
+    <p class="lead">
+      El impacto positivo de contratar servicios locales en tu comunidad
+    </p>
+    <p>
+      Contratar servicios locales tiene un impacto positivo significativo en tu comunidad. Al elegir proveedores de tu área, 
+      no solo obtienes servicios de calidad, sino que también apoyas a pequeñas empresas y profesionales cercanos, 
+      generando un crecimiento económico importante y conexiones más humanas.
+    </p>
+  </header>
+
+  <!-- CARD 1 -->
+  <section class="card shadow-sm p-4 mb-4">
+    <h2 class="mb-3">Beneficios de contratar profesionales locales</h2>
+    <p class="lead">
+      Los beneficios de contratar localmente van mucho más allá de la comodidad o la proximidad. 
+      Se trata de generar una cadena de valor basada en la confianza, la calidad y la sostenibilidad a largo plazo.
+    </p>
+    
+    <p>
+      <strong>Desarrollo económico local:</strong>
+      Al gastar dinero en servicios locales, contribuyes directamente al crecimiento económico de tu comunidad.
+      Contratar a un plomero local en lugar de una gran empresa nacional ayuda a mantener el dinero en la región y crea empleos locales.
+    </p>
+
+    <p>
+      <strong>Compromiso con la calidad:</strong>
+      Los profesionales locales suelen tener un mayor compromiso con la calidad de su trabajo, ya que su reputación depende de la satisfacción de sus clientes cercanos.
+      Un diseñador gráfico local se esforzará por ofrecer un servicio excepcional para mantener una buena reputación en su comunidad.
+    </p>
+
+    <p>
+      <strong>Conexiones más humanas:</strong>
+      Al trabajar con proveedores locales, tienes la oportunidad de conocer a las personas detrás de los servicios, lo que fomenta relaciones de confianza y colaboración a largo plazo.
+      Contratar a un terapeuta local te permite establecer una relación de confianza y recibir un servicio más personalizado.
+    </p>
+  </section>
+
+  <!-- CARD 2 -->
+  <section class="card shadow-sm p-4 mb-4">
+    <h2 class="mb-3">ServiciOS: La plataforma que revoluciona la contratación de servicios locales</h2>
+    <p class="lead">
+      En ServiciOS, creemos en el poder de lo local. Nuestra plataforma está diseñada para facilitar la conexión entre usuarios y profesionales de su área, 
+      promoviendo un desarrollo sostenible y equitativo.
+    </p>
+    
+    <p>
+      <strong>Registro y creación de perfiles personalizados:</strong>
+      ServiciOS permite a los profesionales crear perfiles detallados que muestran sus habilidades y experiencia, lo que facilita a los usuarios encontrar el servicio que necesitan.
+      Un electricista puede crear un perfil en ServiciOS, destacando sus certificaciones y proyectos anteriores, lo que genera confianza en los clientes potenciales.
+    </p>
+
+    <p>
+      <strong>Gestión eficiente de reservas:</strong>
+      Nuestra plataforma ofrece un sistema de reservas integrado que permite a los profesionales gestionar su agenda de manera eficiente.
+      Un entrenador personal puede utilizar ServiciOS para organizar sus sesiones de entrenamiento y evitar conflictos de horarios.
+    </p>
+
+    <p>
+      <strong>Expansión de la red de contactos:</strong>
+      ServiciOS ayuda a los profesionales a expandir su red de contactos y a conectar con nuevos clientes potenciales.
+      Un estilista puede utilizar ServiciOS para llegar a más clientes en su área y aumentar su base de clientes.
+    </p>
+  </section>
+
+  <!-- CARD 3 -->
+  <section class="card shadow-sm p-4 mb-4">
+    <h2 class="mb-3">Únete a ServiciOS y transforma tu comunidad</h2>
+    <p class="lead">
+      Este blog inspira a los lectores a contribuir al desarrollo de sus comunidades mientras satisfacen sus necesidades. 
+      Únete a nosotros en ServiciOS y descubre cómo puedes hacer una diferencia al apoyar a los profesionales locales.
+    </p>
+
+    <p>
+      <strong>Impacto positivo en la comunidad:</strong>
+      Al elegir servicios locales, estás apoyando a pequeños negocios y contribuyendo al crecimiento económico de tu área.
+      Contratar a un profesor de idiomas local no solo te ayuda a aprender un nuevo idioma, sino que también apoya a un profesional de tu comunidad.
+    </p>
+
+    <p>
+      <strong>Fomento de relaciones de confianza:</strong>
+      Trabajar con proveedores locales te permite establecer relaciones de confianza y recibir un servicio más personalizado.
+      Contratar a un jardinero local te permite conocer a la persona que cuida de tu jardín y recibir un servicio adaptado a tus necesidades.
+    </p>
+
+    <p>
+      Contratar servicios locales no solo te brinda la calidad y confianza que buscas, sino que también impulsa el crecimiento y la prosperidad de tu comunidad. 
+      ¡Haz la diferencia hoy mismo y apoya a los profesionales locales con ServiciOS!
+    </p>
+  </section>
+
+</main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-logo">
+        <a href="bitware.html" target="_blank">
+          <img src="../Imagenes/Logo BitWare.png" alt="Logo BitWare" class="footer-logo-img">
+        </a>
+      </div>
+      <div class="copyright">
+        <p>© 2025 ServiciOS - BitWare</p>
+      </div>
+      <div>
+        <a href="contactoservi.html">Contacto</a>
+        <a href="terminosservi.html">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../../Controllers/Script.js"></script>
+  <script src="../../Controllers/Translade.js"></script>
+  <script src="../../Controllers/modsperfil.js"></script>
+</body>
+</html>
